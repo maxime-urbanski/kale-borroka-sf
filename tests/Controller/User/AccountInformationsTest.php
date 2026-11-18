@@ -256,7 +256,7 @@ class AccountInformationsTest extends WebTestCase
         }
         self::assertArrayHasKey(mb_strtolower($email), $mails);
         self::assertArrayHasKey((string) $this->reloadUser()->getEmail(), $mails);
-        self::assertEmailTextBodyContains($mails[(string) $this->reloadUser()->getEmail()], mb_strtolower($email));
+        self::assertEmailTextBodyContains($mails[(string) $this->reloadUser()->getEmail()], EmailExtension::mask(mb_strtolower($email)));
         // The new address may belong to a stranger: it only sees the current one masked.
         $current = (string) $this->reloadUser()->getEmail();
         self::assertEmailTextBodyContains($mails[mb_strtolower($email)], EmailExtension::mask($current));

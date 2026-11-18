@@ -56,7 +56,7 @@ final readonly class EmailChange implements EmailChangeInterface
             ->subject('Changement d’adresse e-mail demandé')
             ->htmlTemplate('user/email/email_change_requested.html.twig')
             ->textTemplate('user/email/email_change_requested.txt.twig')
-            ->context(['newEmail' => $newEmail]));
+            ->context(['newEmail' => $newEmail, 'date' => new \DateTimeImmutable()]));
     }
 
     public function check(User $user, Request $request): ?string

@@ -1,12 +1,20 @@
-{% autoescape false %}
-Salut,
+{% extends 'emails/base.txt.twig' %}
 
-Ton compte Kale Borroka Records a demandé à utiliser l'adresse {{ newEmail }}. Rien ne change tant que le lien envoyé là-bas n'est pas ouvert et confirmé avec ton mot de passe.
+{% block kicker %}Alerte de sécurité{% endblock %}
+{% block title %}Changement d’adresse demandé{% endblock %}
 
-Ce n'est pas toi ? Quelqu'un a accès à ton compte : change ton mot de passe tout de suite. La demande est annulée et tes autres appareils sont déconnectés.
+{% block content -%}
+Kaixo,
+
+Une demande a été faite pour remplacer l’adresse de ton compte par {{ newEmail|mask_email }}, le {{ date|format_datetime(pattern: "EEEE d MMMM y 'à' HH 'h' mm", locale: 'fr', timezone: 'Europe/Paris') }}.
+
+* Rien ne change pour l’instant
+Tant que la nouvelle adresse n’est pas confirmée, ton compte reste lié à celle-ci.
+
+Pas toi ? Change ton mot de passe tout de suite :
+
+Changer mon mot de passe :
 {{ url('app_forgot_password_request') }}
 
---
-Kale Borroka Records · label & distro antifasciste depuis 2019
-{{ url('app_homepage') }}
-{% endautoescape %}
+Eskerrik asko, le collectif Kale Borroka
+{%- endblock %}
