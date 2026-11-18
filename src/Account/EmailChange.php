@@ -47,7 +47,7 @@ final readonly class EmailChange implements EmailChangeInterface
             ->subject('Confirme ta nouvelle adresse e-mail')
             ->htmlTemplate('user/email/confirm_email.html.twig')
             ->textTemplate('user/email/confirm_email.txt.twig')
-            ->context(['link' => $link]));
+            ->context(['link' => $link, 'oldEmail' => (string) $user->getEmail()]));
 
         // Nothing changes without the password (ConfirmEmailChangeController): if the request
         // came from a session left open, this tells the owner to change it.

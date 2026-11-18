@@ -1,15 +1,20 @@
-{% autoescape false %}
-Salut,
+{% extends 'emails/base.txt.twig' %}
 
-Tu as demandé que ton compte Kale Borroka Records utilise désormais cette adresse e-mail. Pour confirmer, ouvre ce lien :
+{% block title %}Confirme ta nouvelle adresse{% endblock %}
 
+{% block content -%}
+Kaixo,
+
+Tu as demandé à utiliser cette adresse pour ton compte Kale Borroka.
+
+Confirmer cette adresse :
 {{ link }}
+Lien valable 24 h. On te redemandera ton mot de passe.
 
-Le lien marche 24 heures : connecte-toi à ton compte, puis confirme avec ton mot de passe. D'ici là, rien ne change.
+* En attendant
+Ton ancienne adresse, {{ oldEmail|mask_email }}, reste active tant que tu n’as pas confirmé.
 
-Ce n'est pas toi ? Ignore ce message : aucun compte n'utilisera cette adresse.
+Pas toi ? Ignore ce mail, rien ne change.
 
---
-Kale Borroka Records · label & distro antifasciste depuis 2019
-{{ url('app_homepage') }}
-{% endautoescape %}
+Eskerrik asko, le collectif Kale Borroka
+{%- endblock %}

@@ -6,6 +6,7 @@ namespace App\Tests\Controller\User;
 
 use App\Entity\User;
 use App\Tests\Order\OrderTestTrait;
+use App\Twig\EmailExtension;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\BrowserKit\Cookie;
@@ -256,6 +257,10 @@ class AccountInformationsTest extends WebTestCase
         self::assertArrayHasKey(mb_strtolower($email), $mails);
         self::assertArrayHasKey((string) $this->reloadUser()->getEmail(), $mails);
         self::assertEmailTextBodyContains($mails[(string) $this->reloadUser()->getEmail()], mb_strtolower($email));
+        // The new address may belong to a stranger: it only sees the current one masked.
+        $current = (string) $this->reloadUser()->getEmail();
+        self::assertEmailTextBodyContains($mails[mb_strtolower($email)], EmailExtension::mask($current));
+        self::assertEmailTextBodyNotContains($mails[mb_strtolower($email)], $current);
         self::assertSame(1, preg_match('~https?://\S+/mon-compte/confirmer-email\S+~', (string) $mails[mb_strtolower($email)]->getTextBody(), $match));
 
         return $match[0];
