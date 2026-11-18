@@ -1,15 +1,28 @@
-{% autoescape false %}
-Salut,
+{% extends 'emails/base.txt.twig' %}
 
-Bienvenue chez Kale Borroka Records. Avant ta première commande, on a besoin de savoir que cette adresse est bien la tienne : c'est là qu'on t'enverra le lien de paiement et le suivi du colis. Pour confirmer, ouvre ce lien :
+{% block kicker %}Bienvenue{% endblock %}
+{% block title %}Ongi etorri !{% endblock %}
 
+{% block content -%}
+Kaixo,
+
+Merci d’avoir créé ton compte. Il reste une étape : confirme ton adresse.
+
+Confirmer mon adresse :
 {{ link }}
+Lien valable 48 h.
 
-Le lien marche 48 heures. Passé ce délai, demande-en un nouveau depuis ton panier.
+TON COMPTE, ÇA SERT À QUOI ?
 
-Ce n'est pas toi ? Ignore ce message : sans clic, rien ne se passe.
+Suivre tes commandes : du paiement à la livraison, au même endroit.
 
---
-Kale Borroka Records · label & distro antifasciste depuis 2019
-{{ url('app_homepage') }}
-{% endautoescape %}
+Ta wantlist : on te prévient par mail quand un disque revient en stock.
+
+Ta collection : tes disques rangés, prêts à montrer aux copains.
+
+Fouiller le catalogue : {{ url('app_catalog') }}
+
+Pas toi ? Ignore ce mail, le compte ne sera pas activé.
+
+Eskerrik asko, le collectif Kale Borroka
+{%- endblock %}

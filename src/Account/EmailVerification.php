@@ -39,7 +39,7 @@ final readonly class EmailVerification implements EmailVerificationInterface
         // No from(): every mail leaves from MAILER_DEFAULT_SENDER (mailer.yaml).
         $this->mailer->send(new TemplatedEmail()
             ->to((string) $user->getEmail())
-            ->subject('Confirme ton adresse e-mail')
+            ->subject('Bienvenue ! Confirme ton adresse')
             ->htmlTemplate('user/email/verify_email.html.twig')
             ->textTemplate('user/email/verify_email.txt.twig')
             ->context(['link' => $link]));
