@@ -194,7 +194,7 @@ class ResetPasswordController extends AbstractController
             // The address only, and no name in the text either: the names are typed by whoever
             // registered, and nothing verifies that the address was theirs.
             ->to((string) $user->getEmail())
-            ->subject('Réinitialise ton mot de passe')
+            ->subject('Choisis un nouveau mot de passe')
             ->htmlTemplate('reset_password/email.html.twig')
             ->textTemplate('reset_password/email.txt.twig')
             ->context([

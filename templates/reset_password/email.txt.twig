@@ -1,15 +1,18 @@
-{% autoescape false %}
-Salut,
+{% extends 'emails/base.txt.twig' %}
 
-Quelqu'un (toi, on espère) a demandé à changer le mot de passe de ton compte Kale Borroka Records. Pour en choisir un nouveau, ouvre ce lien :
+{% block title %}Mot de passe oublié ?{% endblock %}
 
+{% block content -%}
+Kaixo,
+
+Quelqu’un, toi on espère, a demandé à changer le mot de passe de ton compte.
+
+Choisir un nouveau mot de passe :
 {{ url('app_reset_password', {token: resetToken.token}) }}
+Lien valable {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.
 
-Le lien expire dans {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }} et ne sert qu'une fois.
+* Pas toi ?
+Ignore ce mail, rien ne change. Ton mot de passe actuel reste valable.
 
-Ce n'est pas toi ? Ignore ce message : ton mot de passe ne change pas.
-
---
-Kale Borroka Records · label & distro antifasciste depuis 2019
-{{ url('app_homepage') }}
-{% endautoescape %}
+Eskerrik asko, le collectif Kale Borroka
+{%- endblock %}

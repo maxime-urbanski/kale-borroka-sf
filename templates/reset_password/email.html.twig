@@ -1,23 +1,16 @@
-{% extends 'email/_layout.html.twig' %}
+{% extends 'emails/base.html.twig' %}
 
+{# Sent by ResetPasswordController: `resetToken`. No name: it is whatever the visitor typed, and nothing proves the address was theirs (maquette 29, mail 10). #}
 {% set reset_url = url('app_reset_password', {token: resetToken.token}) %}
 {% set expires_in = resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') %}
 
-{% block preheader %}Ton lien pour choisir un nouveau mot de passe, valable {{ expires_in }}.{% endblock %}
+{% block preheader %}Le lien est valable {{ expires_in }}. Pas toi ? Ignore ce mail.{% endblock %}
+{% block title %}Mot de passe oublié ?{% endblock %}
 
 {% block content %}
-    <h1 style="margin:0 0 20px;font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:36px;font-weight:400;line-height:1;text-transform:uppercase;">Nouveau mot de passe</h1>
-    <p style="margin:0 0 16px;">Salut,</p>
-    <p style="margin:0 0 24px;">Quelqu'un (toi, on espère) a demandé à changer le mot de passe de ton compte Kale Borroka Records. Pour en choisir un nouveau&nbsp;:</p>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;">
-        <tr>
-            <td style="background-color:#111010;">
-                <a href="{{ reset_url }}" style="display:inline-block;padding:16px 26px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#f3eee4;">Choisir un nouveau mot de passe</a>
-            </td>
-        </tr>
-    </table>
-    <p style="margin:0 0 16px;">Le lien expire dans {{ expires_in }} et ne sert qu'une fois.</p>
-    <p style="margin:0 0 16px;font-size:14px;">Le bouton ne marche pas&nbsp;? Copie ce lien dans ton navigateur&nbsp;:<br>
-        <a href="{{ reset_url }}" style="color:#111010;word-break:break-all;">{{ reset_url }}</a></p>
-    <p style="margin:0;padding:12px 14px;border:2px dashed #111010;font-size:14px;"><strong>Ce n'est pas toi&nbsp;?</strong> Ignore ce message&nbsp;: ton mot de passe ne change pas.</p>
+    <p style="margin:0 0 16px;">Kaixo,</p>
+    <p style="margin:0 0 24px;">Quelqu’un, toi on espère, a demandé à changer le mot de passe de ton compte.</p>
+    {% include 'emails/_components/button.html.twig' with {label: 'Choisir un nouveau mot de passe', url: reset_url, help: 'Lien valable ' ~ expires_in ~ '.'} only %}
+    {% include 'emails/_components/info.html.twig' with {title: 'Pas toi ?', text: 'Ignore ce mail, rien ne change. Ton mot de passe actuel reste valable.'} only %}
+    <p style="margin:0;"><strong>Eskerrik asko,</strong> le collectif Kale Borroka</p>
 {% endblock %}

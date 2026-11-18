@@ -51,7 +51,7 @@ class ResetPasswordTest extends WebTestCase
         $email = self::getMailerMessage();
         self::assertInstanceOf(Email::class, $email);
         self::assertEmailAddressContains($email, 'To', 'test@test.fr');
-        self::assertSame('Réinitialise ton mot de passe', $email->getSubject());
+        self::assertSame('Choisis un nouveau mot de passe', $email->getSubject());
         // No name: the account's names are typed by whoever registered, never verified.
         self::assertSame('test@test.fr', $email->getTo()[0]->toString());
         self::assertEmailHtmlBodyContains($email, 'Choisir un nouveau mot de passe');
