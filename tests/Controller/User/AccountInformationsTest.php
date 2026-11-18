@@ -92,7 +92,8 @@ class AccountInformationsTest extends WebTestCase
         $notice = self::getMailerMessage();
         self::assertInstanceOf(Email::class, $notice);
         self::assertSame('test@test.fr', $notice->getTo()[0]->getAddress());
-        self::assertEmailTextBodyContains($notice, 'nouveau@test.fr');
+        self::assertEmailTextBodyContains($notice, EmailExtension::mask('nouveau@test.fr'));
+        self::assertEmailTextBodyNotContains($notice, 'nouveau@test.fr');
     }
 
     public function testTheLinkAsksForThePasswordBeforeChangingAnything(): void

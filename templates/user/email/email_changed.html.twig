@@ -1,11 +1,15 @@
-{% extends 'email/_layout.html.twig' %}
+{% extends 'emails/base.html.twig' %}
 
-{# Sent to the old address once App\Account\EmailChange has applied the change: `newEmail`. #}
-{% block preheader %}Ton compte Kale Borroka utilise maintenant une autre adresse.{% endblock %}
+{# Sent to the old address once App\Account\EmailChange has applied the change (maquette 29, mail 13): `newEmail` (shown masked), `date`. #}
+{% set when = date|format_datetime(pattern: "EEEE d MMMM y 'à' HH 'h' mm", locale: 'fr', timezone: 'Europe/Paris') %}
+
+{% block preheader %}Ton compte utilise maintenant {{ newEmail|mask_email }}.{% endblock %}
+{% block title %}Adresse e-mail changée{% endblock %}
 
 {% block content %}
-    <h1 style="margin:0 0 20px;font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:36px;font-weight:400;line-height:1;text-transform:uppercase;">Adresse changée</h1>
-    <p style="margin:0 0 16px;">Salut,</p>
-    <p style="margin:0 0 24px;">Ton compte Kale Borroka Records utilise maintenant l’adresse <strong>{{ newEmail }}</strong>. Les prochains e-mails (commandes, alertes) partiront là-bas.</p>
-    <p style="margin:0;padding:12px 14px;border:2px dashed #111010;font-size:14px;"><strong>Ce n'est pas toi&nbsp;?</strong> Réponds à ce message tout de suite&nbsp;: on remettra ton compte entre tes mains.</p>
+    <p style="margin:0 0 16px;">Kaixo,</p>
+    {% include 'emails/_components/facts.html.twig' with {rows: [{label: 'Nouvelle adresse', value: newEmail|mask_email}, {label: 'Depuis le', value: when}]} only %}
+    <p style="margin:0 0 20px;">Tu ne recevras plus nos mails à cette adresse.</p>
+    {% include 'emails/_components/info.html.twig' with {title: 'Pas toi ?', text: 'Écris-nous tout de suite : on bloque le compte et on vérifie avec toi.', link_label: 'Nous contacter', link_url: contact_url()} only %}
+    <p style="margin:0;"><strong>Eskerrik asko,</strong> le collectif Kale Borroka</p>
 {% endblock %}

@@ -100,7 +100,7 @@ final readonly class EmailChange implements EmailChangeInterface
             ->subject('L’adresse e-mail de ton compte a changé')
             ->htmlTemplate('user/email/email_changed.html.twig')
             ->textTemplate('user/email/email_changed.txt.twig')
-            ->context(['newEmail' => $email]));
+            ->context(['newEmail' => $email, 'date' => new \DateTimeImmutable()]));
 
         return null;
     }
