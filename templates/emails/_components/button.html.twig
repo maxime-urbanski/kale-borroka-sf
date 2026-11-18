@@ -1,0 +1,9 @@
+{# Main action: `label`, `url`, optional `help` (small text under the button). Red is for this and stamps only. #}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 6px;">
+    <tr>
+        <td style="background-color:#c4161c;border:2px solid #111010;">
+            <a href="{{ url }}" style="display:inline-block;padding:14px 24px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#f3eee4;">{{ label }}</a>
+        </td>
+    </tr>
+</table>
+<p style="margin:0 0 24px;font-size:14px;line-height:1.4;color:#5b5750;">{{ help|default('') }}</p>

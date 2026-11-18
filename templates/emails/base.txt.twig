@@ -1,0 +1,17 @@
+{% autoescape false -%}
+{%- set heading %}{% block title %}{% endblock %}{% endset -%}
+{%- set heading = heading|trim|upper -%}
+KALE BORROKA · RIOT RECORDS
+
+{% set kicker %}{% block kicker %}{% endblock %}{% endset -%}
+{% if kicker|trim is not empty %}{{ kicker|trim|upper }}
+{% endif -%}
+{{ heading }}
+{% for i in 1..heading|length %}={% endfor %}
+
+{% block content %}{% endblock %}
+
+--
+Label & distro antifasciste depuis 2019 · kale borroka records
+{{ url('app_homepage') }}
+{% endautoescape %}
