@@ -45,7 +45,8 @@ class EmailExtension extends AbstractExtension
         }
 
         $local = mb_substr($address, 0, $at);
-        $visible = mb_strlen($local) > 2 ? 2 : 1;
+        // At most half of the local part, so a short address is not given away.
+        $visible = min(2, intdiv(mb_strlen($local), 2));
 
         return mb_substr($local, 0, $visible).'•••'.mb_substr($address, $at);
     }

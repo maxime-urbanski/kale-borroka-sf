@@ -22,8 +22,10 @@ class EmailExtensionTest extends TestCase
     public static function addresses(): iterable
     {
         yield 'usual' => ['ainhoa@example.org', 'ai•••@example.org'];
-        yield 'short local part' => ['a@example.org', 'a•••@example.org'];
+        yield 'one letter' => ['a@example.org', '•••@example.org'];
         yield 'two letters' => ['ab@example.org', 'a•••@example.org'];
+        yield 'three letters' => ['abc@example.org', 'a•••@example.org'];
+        yield 'four letters' => ['abcd@example.org', 'ab•••@example.org'];
         yield 'no at sign' => ['nonsense', '•••'];
     }
 }
