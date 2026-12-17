@@ -1,0 +1,11 @@
+{# Key / value rows: `rows` is a list of {label, value, href?}. href is a mailto: or tel: link. #}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px;">
+    {% for row in rows %}
+        <tr>
+            <td width="34%" valign="top" style="padding:8px 8px 8px 0;border-top:1px solid #5b5750;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:1.4;letter-spacing:.06em;text-transform:uppercase;color:#5b5750;">{{ row.label }}</td>
+            <td valign="top" style="padding:8px 0;border-top:1px solid #5b5750;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.4;color:#111010;">
+                {%- if row.href|default %}<a href="{{ row.href }}" style="color:#111010;">{{ row.value }}</a>{% else %}{{ row.value }}{% endif -%}
+            </td>
+        </tr>
+    {% endfor %}
+</table>

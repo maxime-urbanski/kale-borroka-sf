@@ -1,0 +1,13 @@
+{# A record card: `artist` (may be empty), `title`, `meta` (format, reference), `price`. #}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;background-color:#e8e1d3;border:3px solid #111010;">
+    <tr>
+        <td style="padding:18px;color:#111010;">
+            {% if artist|default %}
+                <p style="margin:0;font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:28px;font-weight:400;line-height:1.1;text-transform:uppercase;">{{ artist }}</p>
+            {% endif %}
+            <p style="margin:2px 0 4px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.4;">{{ title }}</p>
+            <p style="margin:0 0 10px;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:1.4;letter-spacing:.06em;text-transform:uppercase;color:#5b5750;">{{ meta }}</p>
+            <p style="margin:0;font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:24px;font-weight:400;line-height:1.1;">{{ price }}</p>
+        </td>
+    </tr>
+</table>

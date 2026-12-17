@@ -91,7 +91,8 @@ class AccountInformationsTest extends WebTestCase
         $notice = self::getMailerMessage();
         self::assertInstanceOf(Email::class, $notice);
         self::assertSame('test@test.fr', $notice->getTo()[0]->getAddress());
-        self::assertEmailTextBodyContains($notice, 'nouveau@test.fr');
+        self::assertEmailTextBodyContains($notice, 'no•••@test.fr');
+        self::assertEmailTextBodyNotContains($notice, 'nouveau@test.fr');
     }
 
     public function testTheLinkAsksForThePasswordBeforeChangingAnything(): void
@@ -255,7 +256,14 @@ class AccountInformationsTest extends WebTestCase
         }
         self::assertArrayHasKey(mb_strtolower($email), $mails);
         self::assertArrayHasKey((string) $this->reloadUser()->getEmail(), $mails);
-        self::assertEmailTextBodyContains($mails[(string) $this->reloadUser()->getEmail()], mb_strtolower($email));
+        // The current address hears of the request, with the new one masked.
+        $alert = $mails[(string) $this->reloadUser()->getEmail()];
+        self::assertEmailTextBodyContains($alert, '•••@'.explode('@', mb_strtolower($email))[1]);
+        self::assertEmailTextBodyNotContains($alert, mb_strtolower($email));
+        // The new address may belong to a stranger: it only sees the current one masked.
+        $current = (string) $this->reloadUser()->getEmail();
+        self::assertEmailTextBodyContains($mails[mb_strtolower($email)], '•••@test.fr');
+        self::assertEmailTextBodyNotContains($mails[mb_strtolower($email)], $current);
         self::assertSame(1, preg_match('~https?://\S+/mon-compte/confirmer-email\S+~', (string) $mails[mb_strtolower($email)]->getTextBody(), $match));
 
         return $match[0];

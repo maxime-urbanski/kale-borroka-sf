@@ -47,7 +47,7 @@ final readonly class EmailChange implements EmailChangeInterface
             ->subject('Confirme ta nouvelle adresse e-mail')
             ->htmlTemplate('user/email/confirm_email.html.twig')
             ->textTemplate('user/email/confirm_email.txt.twig')
-            ->context(['link' => $link]));
+            ->context(['link' => $link, 'oldEmail' => (string) $user->getEmail()]));
 
         // Nothing changes without the password (ConfirmEmailChangeController): if the request
         // came from a session left open, this tells the owner to change it.
@@ -56,7 +56,7 @@ final readonly class EmailChange implements EmailChangeInterface
             ->subject('Changement d’adresse e-mail demandé')
             ->htmlTemplate('user/email/email_change_requested.html.twig')
             ->textTemplate('user/email/email_change_requested.txt.twig')
-            ->context(['newEmail' => $newEmail]));
+            ->context(['newEmail' => $newEmail, 'date' => new \DateTimeImmutable()]));
     }
 
     public function check(User $user, Request $request): ?string
@@ -100,7 +100,7 @@ final readonly class EmailChange implements EmailChangeInterface
             ->subject('L’adresse e-mail de ton compte a changé')
             ->htmlTemplate('user/email/email_changed.html.twig')
             ->textTemplate('user/email/email_changed.txt.twig')
-            ->context(['newEmail' => $email]));
+            ->context(['newEmail' => $email, 'date' => new \DateTimeImmutable()]));
 
         return null;
     }
